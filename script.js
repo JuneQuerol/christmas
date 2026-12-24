@@ -161,5 +161,25 @@
     }
   }
 
+  // ---------- Music ----------
+  // Browsers block sound until the person taps, so try right away and again on each tap until it plays.
+  const music = $("music");
+  let started = false;
+
+  function startMusic() {
+    if (started) return;
+    music.volume = 0.6;
+    music.play().then(() => { started = true; }).catch(() => {});
+  }
+
+  startMusic();
+  ["click", "touchend", "keydown"].forEach((type) => document.addEventListener(type, startMusic));
+
+  // Stop when they leave the page or lock the phone, and carry on when they come back.
+  document.addEventListener("visibilitychange", () => {
+    if (!started) return;
+    if (document.hidden) music.pause(); else music.play().catch(() => {});
+  });
+
   run().catch(() => { mail.classList.add("ready"); showCard(); }).then(invite);
 })();
