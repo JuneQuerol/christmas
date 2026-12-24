@@ -4,7 +4,7 @@ import hashlib
 import re
 
 page = open("index.html", encoding="utf8").read()
-for name in ("style.css", "script.js", "card.webp", "card-portrait.webp", "music.mp3", "paper.mp3"):
+for name in ("style.css", "script.js", "card.webp", "card-portrait.webp", "music.mp3", "paper.mp3", "delivery.mp3"):
     # Hash with LF line endings so Windows and GitHub copies agree.
     data = open(name, "rb").read()
     if not name.endswith((".webp", ".mp3")):

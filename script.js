@@ -42,28 +42,28 @@
   // ---------- Paper sound ----------
   const Sound = window.AudioContext || window.webkitAudioContext;
   const sound = Sound && new Sound();
-  let paper;
+  const clips = {}; // "delivery" plays while the letter arrives, "paper" while it opens.
   if (sound) {
-    fetch($("paper").href).then((reply) => reply.arrayBuffer())
-      .then((data) => sound.decodeAudioData(data, (decoded) => { paper = decoded; }, () => {})).catch(() => {});
+    ["delivery", "paper"].forEach((name) => fetch($(name).href).then((reply) => reply.arrayBuffer())
+      .then((data) => sound.decodeAudioData(data, (decoded) => { clips[name] = decoded; }, () => {})).catch(() => {}));
   }
 
   function wakeSound() {
     if (sound && sound.state !== "running") sound.resume().catch(() => {});
   }
 
-  function rustle(volume, speed) {
-    if (!paper || sound.state !== "running" || document.hidden) return;
+  function rustle(volume, speed, name = "paper") {
+    if (!clips[name] || sound.state !== "running" || document.hidden) return;
     const source = sound.createBufferSource(), gain = sound.createGain();
-    source.buffer = paper;
-    source.playbackRate.value = speed; // A different speed each time, so it never sounds like a repeat.
+    source.buffer = clips[name];
+    source.playbackRate.value = speed;
     gain.gain.value = volume;
     source.connect(gain).connect(sound.destination);
     source.start();
   }
 
   // For the arrival: skipped when a tap has already hurried the envelope past this moment.
-  const rustleLater = (ms, volume, speed) => setTimeout(() => { if (!rushing) rustle(volume, speed); }, ms);
+  const rustleLater = (ms) => setTimeout(() => { if (!rushing) rustle(0.9, 1, "delivery"); }, ms);
 
   ["click", "touchend", "keydown"].forEach((type) => document.addEventListener(type, wakeSound));
 
@@ -90,8 +90,9 @@
     mailbox.classList.add("sent");
     mail.classList.add("ready");
 
-    // 1. The letter flies out of the mailbox, crackling all the way, with the address facing up.
-    [[0, 1, 1.1], [550, 0.8, 0.9], [1100, 0.9, 1.2], [1650, 1, 0.8], [2300, 0.6, 1]].forEach((r) => rustleLater(...r));
+    // 1. The letter flies out of the mailbox, with the address facing up.
+    // One clean crackle each as it leaves, swoops and lands, spaced so they never overlap.
+    [0, 900, 1800].forEach(rustleLater);
     play(mailbox, [{ transform: "none", opacity: 1 }, { transform: "translateY(110vh)", opacity: 1 }], 900, "ease-in", 450)
       .then(() => { mailbox.hidden = true; });
     await play(mail, [
@@ -103,8 +104,7 @@
     ], 2100);
 
     // 2. It turns over to show the seal.
-    rustleLater(780, 0.9, 1.1);
-    rustleLater(1250, 0.8, 0.95);
+    rustleLater(850);
     await play(mail, [
       { transform: "perspective(1400px) rotate(-2deg) rotateY(0deg)" },
       { transform: "perspective(1400px) rotate(-1deg) rotateY(90deg)" },
