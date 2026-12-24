@@ -11,6 +11,11 @@
   let openIt;
   const tapped = new Promise((resolve) => { openIt = resolve; });
 
+  // The first tap opens the mailbox. It is also what allows the letter to be heard arriving.
+  const mailbox = $("mailbox");
+  let letterOut = false, deliver;
+  const collected = new Promise((resolve) => { deliver = resolve; });
+
   function hurry(animation) {
     // Skip any pause still to come, then speed up: quickly to the seal, a little calmer from there.
     const { delay } = animation.effect.getTiming();
@@ -27,6 +32,7 @@
 
   // The envelope waits for a tap. Tapping before it has settled hurries it along and opens it.
   function forceOpen() {
+    if (!letterOut) return deliver();
     openIt();
     if (rushing || mail.classList.contains("waiting")) return;
     rushing = true;
@@ -34,8 +40,6 @@
   }
 
   // ---------- Paper sound ----------
-  // Browsers block sound before the first tap. If this one does, the envelope arrives silently
-  // and the paper is heard from the tap onwards.
   const Sound = window.AudioContext || window.webkitAudioContext;
   const sound = Sound && new Sound();
   let paper;
@@ -71,23 +75,40 @@
 
   async function run() {
     // Wait for the artwork (up to 8 seconds) so the card never comes out blank.
-    await Promise.race([$("art").decode().catch(() => {}), new Promise((done) => setTimeout(done, 8000))]);
+    const within = (ms, promise) => Promise.race([promise, new Promise((done) => setTimeout(done, ms))]);
+    const artwork = within(8000, $("art").decode().catch(() => {}));
+    await collected;
+
+    // The door drops open while the sound wakes up.
+    mailbox.classList.add("opened");
+    await Promise.all([
+      artwork,
+      play($("door"), [{ transform: "scaleY(1)" }, { transform: "scaleY(-.32)" }], 380, "ease-in"),
+      sound && within(600, sound.resume().catch(() => {})),
+    ]);
+    letterOut = true;
+    mailbox.classList.add("sent");
     mail.classList.add("ready");
 
-    // 1. The envelope drops in with the address facing up.
-    rustleLater(850, 0.8, 0.9);
+    // 1. The letter flies out of the mailbox, crackling all the way, with the address facing up.
+    [[0, 1, 1.1], [550, 0.8, 0.9], [1100, 0.9, 1.2], [1650, 1, 0.8], [2300, 0.6, 1]].forEach((r) => rustleLater(...r));
+    play(mailbox, [{ transform: "none", opacity: 1 }, { transform: "translateY(110vh)", opacity: 1 }], 900, "ease-in", 450)
+      .then(() => { mailbox.hidden = true; });
     await play(mail, [
-      { transform: "translate(35vw, -120vh) rotate(24deg)", easing: "cubic-bezier(.2,.7,.3,1)" },
-      { transform: "translate(0, 0) rotate(-5deg)", offset: 0.75, easing: "ease-in-out" },
-      { transform: "translate(0, 0) rotate(-2deg)" },
-    ], 1500);
+      { transform: "translate(0, 8vh) rotate(-5deg) scale(.2)", easing: "ease-out" },
+      { transform: "translate(-16vw, -24vh) rotate(-20deg) scale(.42)", offset: 0.3, easing: "ease-in-out" },
+      { transform: "translate(14vw, -12vh) rotate(14deg) scale(.72)", offset: 0.62, easing: "ease-in-out" },
+      { transform: "translate(0, 0) rotate(-5deg) scale(1.04)", offset: 0.88, easing: "ease-in-out" },
+      { transform: "translate(0, 0) rotate(-2deg) scale(1)" },
+    ], 2100);
 
     // 2. It turns over to show the seal.
-    rustleLater(1250, 0.6, 1.1);
+    rustleLater(780, 0.9, 1.1);
+    rustleLater(1250, 0.8, 0.95);
     await play(mail, [
       { transform: "perspective(1400px) rotate(-2deg) rotateY(0deg)" },
       { transform: "perspective(1400px) rotate(-1deg) rotateY(90deg)" },
-    ], 380, "ease-in", 1200);
+    ], 380, "ease-in", 800);
     address.hidden = true;
     await play(mail, [
       { transform: "perspective(1400px) rotate(-1deg) rotateY(-90deg)" },
@@ -317,12 +338,12 @@
   }
 
   // ---------- Music ----------
-  // Browsers block sound until the person taps, so the tap that opens the envelope starts it.
+  // Browsers block sound until the person taps, so the tap that opens the envelope starts it (not the one on the mailbox).
   const music = $("music");
   let started = false;
 
   function startMusic() {
-    if (started) return;
+    if (started || !letterOut) return;
     music.volume = 0.6;
     music.play().then(() => { started = true; }).catch(() => {});
   }
@@ -335,5 +356,5 @@
     if (document.hidden) music.pause(); else music.play().catch(() => {});
   });
 
-  run().catch(() => { mail.classList.add("ready"); showCard(); }).then(invite);
+  run().catch(() => { mail.classList.add("ready"); mailbox.hidden = true; letterOut = true; showCard(); }).then(invite);
 })();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A Christmas card for you</title>
-  <meta name="description" content="A Christmas card from our family to yours. Tap the envelope to open it.">
+  <meta name="description" content="A Christmas card from our family to yours. Tap the mailbox to get it.">
   <meta property="og:title" content="A Christmas card for you">
   <meta property="og:description" content="From our family to yours.">
   <meta property="og:type" content="website">
@@ -22,11 +22,36 @@
   <link rel="preload" as="image" href="card.webp?v=f8f92cc5" media="(orientation: landscape)">
   <link rel="preload" as="image" href="card-portrait.webp?v=f7ff5833" media="(orientation: portrait)">
   <link rel="preload" as="fetch" id="paper" href="paper.mp3?v=608d36aa" crossorigin>
-  <link rel="stylesheet" href="style.css?v=41f9aa6f">
+  <link rel="stylesheet" href="style.css?v=830f2c80">
 </head>
 <body>
   <main>
     <div class="garland" id="garland" aria-hidden="true"></div>
+    <!-- First thing on screen. Tapping it lets the browser play sound while the letter flies in. -->
+    <div class="mailbox" id="mailbox" role="button" tabindex="0" aria-label="You've got mail! Open the mailbox.">
+      <p class="got-mail" aria-hidden="true">You've got mail!</p>
+      <svg viewBox="0 0 320 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="box" x1="0" x2="1"><stop offset="0" stop-color="#8f111d"/><stop offset=".3" stop-color="#d0323d"/><stop offset="1" stop-color="#98131f"/></linearGradient>
+          <linearGradient id="door-red" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#dd4650"/><stop offset="1" stop-color="#b31c29"/></linearGradient>
+        </defs>
+        <path fill="#7a4a2b" d="M138 270H182V400H138Z"/><path fill="#5d361d" d="M166 270H182V400H166Z"/>
+        <path fill="#fff" d="M138 292L182 312V330L138 310ZM138 346L182 366V384L138 364Z" opacity=".85"/>
+        <g class="box">
+          <g class="flag"><path fill="#b9831d" d="M280 118H290V218H280Z"/><path fill="#ffc928" d="M284 112H318V146H284Z"/><circle cx="285" cy="214" r="9" fill="#dca640"/></g>
+          <path fill="url(#box)" d="M40 284V150A120 120 0 0 1 280 150V284Q280 292 272 292H48Q40 292 40 284Z"/>
+          <path fill="#3f060c" d="M60 278V152A100 100 0 0 1 260 152V278Z"/>
+          <g class="letter-in" transform="rotate(-5 160 220)"><path fill="#fdf1d6" d="M84 168H236V268H84Z"/><path fill="none" stroke="#c3222e" stroke-width="7" stroke-dasharray="14 12" d="M88 172H232"/><path fill="none" stroke="#d9c79b" stroke-width="3" d="M84 168L160 226L236 168"/></g>
+          <g class="door" id="door">
+            <path fill="url(#door-red)" stroke="#efc25e" stroke-width="4" d="M60 278V152A100 100 0 0 1 260 152V278Z"/>
+            <path fill="#ffc928" stroke="#b9831d" stroke-width="3" stroke-linejoin="round" d="M160 96 175 139 220 140 184 167 197 210 160 184 123 210 136 167 100 140 145 139Z"/>
+            <path fill="none" stroke="#efc25e" stroke-width="9" stroke-linecap="round" d="M136 238Q160 256 184 238"/>
+          </g>
+          <path fill="#fff" d="M44 128C50 62 98 22 160 22S270 62 276 128Q268 142 258 128T238 104Q226 116 216 92T186 66Q172 84 158 62T126 72Q116 98 102 84T80 112Q70 142 58 128T44 128Z"/>
+          <path fill="#cfe3e6" d="M58 100C74 62 110 38 150 34Q100 52 78 92Q66 112 58 100Z" opacity=".7"/>
+        </g>
+      </svg>
+    </div>
     <div class="mail" id="mail">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
@@ -92,8 +117,8 @@
       <p class="wish" id="wish" aria-live="polite"></p>
     </section>
     <audio id="music" src="music.mp3?v=40f3728c" loop preload="auto"></audio>
-    <noscript><style>.mail > :not(.card), .garland { display: none } .mail, .card { visibility: visible !important }</style></noscript>
+    <noscript><style>.mail > :not(.card), .garland, .mailbox { display: none } .mail, .card { visibility: visible !important }</style></noscript>
   </main>
-  <script src="script.js?v=e899006e"></script>
+  <script src="script.js?v=6575ee9f"></script>
 </body>
 </html>
