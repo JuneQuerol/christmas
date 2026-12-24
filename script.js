@@ -33,6 +33,36 @@
     active.forEach(hurry);
   }
 
+  // ---------- Paper sound ----------
+  // Browsers block sound before the first tap. If this one does, the envelope arrives silently
+  // and the paper is heard from the tap onwards.
+  const Sound = window.AudioContext || window.webkitAudioContext;
+  const sound = Sound && new Sound();
+  let paper;
+  if (sound) {
+    fetch($("paper").href).then((reply) => reply.arrayBuffer())
+      .then((data) => sound.decodeAudioData(data, (decoded) => { paper = decoded; }, () => {})).catch(() => {});
+  }
+
+  function wakeSound() {
+    if (sound && sound.state !== "running") sound.resume().catch(() => {});
+  }
+
+  function rustle(volume, speed) {
+    if (!paper || sound.state !== "running" || document.hidden) return;
+    const source = sound.createBufferSource(), gain = sound.createGain();
+    source.buffer = paper;
+    source.playbackRate.value = speed; // A different speed each time, so it never sounds like a repeat.
+    gain.gain.value = volume;
+    source.connect(gain).connect(sound.destination);
+    source.start();
+  }
+
+  // For the arrival: skipped when a tap has already hurried the envelope past this moment.
+  const rustleLater = (ms, volume, speed) => setTimeout(() => { if (!rushing) rustle(volume, speed); }, ms);
+
+  ["click", "touchend", "keydown"].forEach((type) => document.addEventListener(type, wakeSound));
+
   function showCard() {
     address.hidden = true;
     envelope.concat(seal).forEach((el) => { el.style.display = "none"; });
@@ -45,6 +75,7 @@
     mail.classList.add("ready");
 
     // 1. The envelope drops in with the address facing up.
+    rustleLater(850, 0.8, 0.9);
     await play(mail, [
       { transform: "translate(35vw, -120vh) rotate(24deg)", easing: "cubic-bezier(.2,.7,.3,1)" },
       { transform: "translate(0, 0) rotate(-5deg)", offset: 0.75, easing: "ease-in-out" },
@@ -52,6 +83,7 @@
     ], 1500);
 
     // 2. It turns over to show the seal.
+    rustleLater(1250, 0.6, 1.1);
     await play(mail, [
       { transform: "perspective(1400px) rotate(-2deg) rotateY(0deg)" },
       { transform: "perspective(1400px) rotate(-1deg) rotateY(90deg)" },
@@ -67,11 +99,13 @@
     mail.classList.remove("waiting");
 
     // 3. The seal comes off and the flap opens.
+    setTimeout(() => rustle(0.8, 1.15), 120);
     await play(seal, [
       { transform: "scale(1)", opacity: 1 },
       { transform: "scale(1.2)", opacity: 1, offset: 0.4 },
       { transform: "scale(0.6) rotate(25deg)", opacity: 0 },
     ], 450);
+    rustle(1, 0.95);
     await play(flap, [
       { transform: "perspective(1200px) rotateX(0deg)" },
       { transform: "perspective(1200px) rotateX(90deg)" },
@@ -91,6 +125,7 @@
     const clip = (y, env) => `inset(-300px -300px ${(y + tall / 2 - (env + h / 2 - 8)) / k}px -300px)`;
     const move = "cubic-bezier(.4,0,.2,1)", lifted = `translateY(${to}px) scale(${k})`;
     card.classList.add("out");
+    rustle(0.8, 0.75);
     envelope.forEach((el) => play(el, [{ translate: "0 0" }, { translate: `0 ${sink}px` }], 1400, move));
     await play(card, [
       { transform: `translateY(${from}px) scale(${k})`, clipPath: clip(from, 0) },
