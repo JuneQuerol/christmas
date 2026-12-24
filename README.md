@@ -1,5 +1,5 @@
 # christmas
 
-Design a Filipino star lantern (parol), light it and hang it on the street.
+An animated Christmas card: an envelope arrives, and opens to show the card.
 
-Plain HTML, CSS and JavaScript with no build step. Open `index.html` to run it.
+Plain HTML, CSS and JavaScript with no build step. `card.webp` shows on landscape screens and `card-portrait.webp` on portrait ones.

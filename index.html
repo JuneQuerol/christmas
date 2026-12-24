@@ -3,70 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Light a parol this Christmas</title>
-  <meta name="description" content="Design a Filipino star lantern, switch on its lights and hang it on the street for Christmas.">
-  <meta name="theme-color" content="#1f2a63">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%23ffc928' d='M0-11 2.6-3.6 10.5-3.4 4.2 1.4 6.5 8.9 0 4.4-6.5 8.9-4.2 1.4-10.5-3.4-2.6-3.6z'/%3E%3C/svg%3E">
+  <title>A Christmas card for you</title>
+  <meta name="description" content="A Christmas card from our family to yours.">
+  <meta property="og:title" content="A Christmas card for you">
+  <meta property="og:description" content="From our family to yours.">
+  <meta name="theme-color" content="#143d2b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23a81420' d='M1 4h22v16H1z'/%3E%3Cpath fill='%23d9a441' d='M1 4h22L12 14z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="card.webp" media="(orientation: landscape)">
+  <link rel="preload" as="image" href="card-portrait.webp" media="(orientation: portrait)">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <section class="workshop" aria-labelledby="title">
-      <div class="intro">
-        <h1 id="title">Light a parol this Christmas</h1>
-        <p class="lede">In the Philippines, a star lantern in the window means Christmas is here. Make yours, then hang it on the street below.</p>
-        <p class="countdown" id="countdown"></p>
+    <div class="mail" id="mail">
+      <!-- Back of the envelope, from the deepest layer to the nearest -->
+      <div class="inside part"></div>
+      <div class="flap part" id="flap">
+        <svg viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+          <path class="flap-paper" d="M0 0H600L318 229Q300 243 282 229Z"/>
+        </svg>
       </div>
-
-      <div class="stage" id="stage">
-        <noscript>Turn on JavaScript to see and design the lantern.</noscript>
+      <picture>
+        <source media="(orientation: portrait)" srcset="card-portrait.webp" width="1080" height="1700">
+        <img class="card" id="card" src="card.webp" width="1536" height="1024"
+          alt="Merry Christmas from our family to yours. An illustrated family portrait of five smiling people and a baby, framed by pine branches, gold ornaments and a red ribbon.">
+      </picture>
+      <div class="pocket part">
+        <svg class="wide" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+          <path class="side" d="M0 0L300 215L0 400ZM600 0L300 215L600 400Z"/>
+          <path class="bottom" d="M0 400L280 196Q300 182 320 196L600 400Z"/>
+        </svg>
+        <svg class="tall" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">
+          <path class="side" d="M0 0L200 225L0 560ZM400 0L200 225L400 560Z"/>
+          <path class="bottom" d="M0 560L184 214Q200 194 216 214L400 560Z"/>
+        </svg>
       </div>
-
-      <form class="controls" id="controls">
-        <fieldset>
-          <legend>Paper</legend>
-          <div class="choices" id="papers"></div>
-        </fieldset>
-        <fieldset>
-          <legend>Lights</legend>
-          <div class="choices" id="patterns"></div>
-        </fieldset>
-        <div class="actions">
-          <button type="button" class="primary" id="hang">Hang it on the street</button>
-          <button type="button" class="secondary" id="power">Turn lights off</button>
-        </div>
-        <p class="status" id="status" role="status"></p>
-      </form>
-    </section>
-
-    <section class="street" aria-labelledby="street-title">
-      <h2 id="street-title">Your street</h2>
-      <p class="empty" id="empty" hidden>The street is dark. Design a parol above and hang the first one.</p>
-      <ul class="wire" id="wire"></ul>
-    </section>
-
-    <section class="make" aria-labelledby="make-title">
-      <div class="make-head">
-        <h2 id="make-title">Make a real one at home</h2>
-        <p>You need ten thin bamboo sticks of equal length, five short ones, string, glue and colored paper. Papel de japon is traditional, and cellophane works too.</p>
+      <div class="seal" id="seal" aria-hidden="true">
+        <svg viewBox="-60 -60 120 120" aria-hidden="true">
+          <path class="wax" d="M0-54C16-57 24-47 36-41S55-22 54-5 50 22 41 36 18 55 1 53-26 52-38 39-56 16-53-3-48-30-36-40-14-52 0-54Z"/>
+          <circle class="rim" r="38"/>
+          <path class="star" d="M0-30 7-9.5 28.5-9.3 11.4 3.7 17.6 24.3 0 12-17.6 24.3-11.4 3.7-28.5-9.3-7-9.5Z"/>
+        </svg>
       </div>
-      <ol class="steps" id="steps">
-        <li><h3>Tie a star</h3><p>Cross five long sticks into a star and tie the tips. Make a second one the same size.</p></li>
-        <li><h3>Join the pair</h3><p>Lay one star on the other and tie them together at all five points.</p></li>
-        <li><h3>Open it up</h3><p>Wedge a short stick between the stars at each inner corner, so the frame puffs out.</p></li>
-        <li><h3>Cover it</h3><p>Glue paper over each face. Leave a gap at the back for a small LED light.</p></li>
-        <li><h3>Add the tails</h3><p>Cut paper into fringe and hang a tassel from each of the two lower points.</p></li>
-      </ol>
-    </section>
+      <!-- Address side, shown when the envelope arrives -->
+      <div class="address part" id="address" aria-hidden="true">
+        <p>To you<br>and your family</p>
+        <svg class="stamp" viewBox="0 0 90 110">
+          <path fill="#fff6e6" stroke="#fff6e6" stroke-width="7" stroke-dasharray="0 9.2" stroke-linecap="round" d="M5 5H85V105H5Z"/>
+          <path fill="#143d2b" d="M12 12H78V98H12Z"/>
+          <path fill="#e9b949" d="M45 27 51.500 46.500 72 46.700 55.500 59 61.700 78.600 45 66.700 28.300 78.600 34.500 59 18 46.700 38.500 46.500Z"/>
+        </svg>
+        <svg class="postmark" viewBox="0 0 200 80" fill="none" stroke="#fff6e6" stroke-width="3">
+          <circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="24"/>
+          <path d="M80 18q15-10 30 0t30 0 30 0 30 0M80 34q15-10 30 0t30 0 30 0 30 0M80 50q15-10 30 0t30 0 30 0 30 0M80 66q15-10 30 0t30 0 30 0 30 0"/>
+        </svg>
+      </div>
+    </div>
+    <noscript><style>.mail > :not(picture) { display: none } .mail, .card { visibility: visible !important }</style></noscript>
   </main>
-
-  <footer>
-    <p>Maligayang Pasko! Merry Christmas!</p>
-  </footer>
-
   <script src="script.js"></script>
 </body>
 </html>
