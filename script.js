@@ -63,7 +63,7 @@
   }
 
   // For the arrival: skipped when a tap has already hurried the envelope past this moment.
-  const rustleLater = (ms) => setTimeout(() => { if (!rushing) rustle(0.9, 1, "delivery"); }, ms);
+  const rustleLater = (ms) => setTimeout(() => { if (!rushing) rustle(0.7, 1, "delivery"); }, ms);
 
   ["click", "touchend", "keydown"].forEach((type) => document.addEventListener(type, wakeSound));
 
@@ -91,8 +91,8 @@
     mail.classList.add("ready");
 
     // 1. The letter flies out of the mailbox, with the address facing up.
-    // One clean crackle each as it leaves, swoops and lands, spaced so they never overlap.
-    [0, 900, 1800].forEach(rustleLater);
+    // One crackle as it leaves and one as it lands.
+    [0, 1800].forEach(rustleLater);
     play(mailbox, [{ transform: "none", opacity: 1 }, { transform: "translateY(110vh)", opacity: 1 }], 900, "ease-in", 450)
       .then(() => { mailbox.hidden = true; });
     await play(mail, [
@@ -104,7 +104,6 @@
     ], 2100);
 
     // 2. It turns over to show the seal.
-    rustleLater(850);
     await play(mail, [
       { transform: "perspective(1400px) rotate(-2deg) rotateY(0deg)" },
       { transform: "perspective(1400px) rotate(-1deg) rotateY(90deg)" },
@@ -120,13 +119,12 @@
     mail.classList.remove("waiting");
 
     // 3. The seal comes off and the flap opens.
-    setTimeout(() => rustle(0.8, 1.15), 120);
     await play(seal, [
       { transform: "scale(1)", opacity: 1 },
       { transform: "scale(1.2)", opacity: 1, offset: 0.4 },
       { transform: "scale(0.6) rotate(25deg)", opacity: 0 },
     ], 450);
-    rustle(1, 0.95);
+    rustle(0.7, 0.95);
     await play(flap, [
       { transform: "perspective(1200px) rotateX(0deg)" },
       { transform: "perspective(1200px) rotateX(90deg)" },
@@ -146,7 +144,6 @@
     const clip = (y, env) => `inset(-300px -300px ${(y + tall / 2 - (env + h / 2 - 8)) / k}px -300px)`;
     const move = "cubic-bezier(.4,0,.2,1)", lifted = `translateY(${to}px) scale(${k})`;
     card.classList.add("out");
-    rustle(0.8, 0.75);
     envelope.forEach((el) => play(el, [{ translate: "0 0" }, { translate: `0 ${sink}px` }], 1400, move));
     await play(card, [
       { transform: `translateY(${from}px) scale(${k})`, clipPath: clip(from, 0) },
