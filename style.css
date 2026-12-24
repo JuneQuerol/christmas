@@ -95,3 +95,69 @@ main { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
   .stamp { width: 25%; right: 7%; top: 6%; }
   .postmark { width: 52%; right: 22%; top: 10%; }
 }
+
+/* Wishes, shown over the card when the star is tapped */
+[hidden] { display: none !important; }
+.wishes {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4svh;
+  padding: 3svh 7vw 20svh;
+  background: radial-gradient(circle at 50% 45%, #f8f7ee, #dfe7dc 80%);
+  color: #39523f;
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+}
+.greeting {
+  margin: 0;
+  color: #a02c33;
+  font: 400 min(12vw, 24svh)/1.1 "Great Vibes", Georgia, serif;
+}
+.word, .letter { display: inline-block; }
+.wish {
+  display: grid;
+  place-items: center;
+  min-height: 4.2em;
+  max-width: 24em;
+  margin: 0;
+  font-size: clamp(1.25rem, min(2.6vw, 4.6svh), 2.25rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+@media (orientation: portrait) {
+  .greeting { font-size: min(23vw, 14svh); }
+  .word { display: block; }
+  .wish { font-size: clamp(1.25rem, 6vw, 2.25rem); min-height: 7em; }
+}
+.drift { position: absolute; inset: 0; pointer-events: none; }
+.drift i { position: absolute; top: 0; opacity: 0; background: #c9a868; clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 79% 91%, 50% 70%, 21% 91%, 31% 57%, 2% 35%, 38% 35%); }
+.greeting, .wish { position: relative; }
+.wishing-star {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: max(1.5svh, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #39523f;
+  font: 500 1rem/1 Lora, Georgia, serif;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.wishing-star svg { width: clamp(52px, 8svh, 76px); animation: beckon 3s ease-in-out infinite; }
+.wishing-star span { margin-top: -0.4rem; padding: 0.45rem 0.9rem; border-radius: 6px; background: #f8f7ee; position: relative; }
+.wishing-star:active svg { scale: 0.88; }
+.wishing-star:focus-visible { outline: 3px solid #a02c33; outline-offset: 5px; border-radius: 8px; }
+@keyframes beckon { 50% { transform: scale(1.06); } }

@@ -68,5 +68,71 @@
     await play(card, [{ transform: lifted }, { transform: "translateY(0px) scale(1)" }], 1300, "cubic-bezier(.3,0,.15,1)");
   }
 
-  run().catch(() => { mail.classList.add("ready"); showCard(); });
+  // ---------- The wishing star ----------
+  // Edit these to change the messages. They show in order, one per tap.
+  const WISHES = [
+    "May your home be full of laughter, good food and the people you love.",
+    "May your family stay healthy, safe and close, wherever each of you may be.",
+    "May the worries you carried this year feel lighter tonight.",
+    "May your Noche Buena table always have room for one more.",
+    "May the new year bring your family good news and many reasons to celebrate.",
+    "Thank you for being part of our lives. Maligayang Pasko, from our family to yours!",
+  ];
+  const star = $("star"), label = $("star-label"), wishes = $("wishes"), wish = $("wish"), greeting = $("greeting");
+  let turn = 0;
+
+  // Each letter is its own element so the greeting can land letter by letter.
+  greeting.innerHTML = "Merry Christmas".split(" ").map((word) =>
+    `<span class="word" aria-hidden="true">${[...word].map((c) => `<span class="letter">${c}</span>`).join("")}</span>`).join(" ");
+
+  function offerStar() {
+    star.hidden = false;
+    play(star, [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], 700, "ease-out");
+  }
+
+  function nextWish() {
+    if (star.hidden) return;
+    if (turn === WISHES.length) {
+      turn = 0;
+      wishes.hidden = true;
+      label.textContent = "Tap the star";
+      return;
+    }
+    const first = turn === 0;
+    wishes.hidden = false;
+    if (first) {
+      play(wishes, [{ opacity: 0 }, { opacity: 1 }], 900);
+      greeting.querySelectorAll(".letter").forEach((el, i) => play(el, [
+        { opacity: 0, transform: "translateY(14px)" },
+        { opacity: 1, transform: "none" },
+      ], 900, "ease-out", 300 + i * 80));
+    }
+    wish.textContent = WISHES[turn];
+    play(wish, [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], 600, "ease-out", first ? 2000 : 0);
+    turn += 1;
+    label.textContent = turn === WISHES.length ? "Back to our card" : "Tap for another wish";
+    if (first) drift();
+  }
+
+  star.addEventListener("click", nextWish);
+  wishes.addEventListener("click", nextWish);
+  card.addEventListener("click", nextWish);
+
+  // ---------- A few slow falling stars ----------
+  function drift() {
+    for (let i = 0; i < 12; i++) {
+      const bit = document.createElement("i");
+      const size = 8 + Math.random() * 8;
+      bit.style.cssText = `left:${4 + i * 8 + Math.random() * 4}%;width:${size}px;height:${size}px`;
+      $("drift").append(bit);
+      play(bit, [
+        { transform: "translateY(-5vh) rotate(0deg)", opacity: 0 },
+        { opacity: 0.7, offset: 0.15 },
+        { opacity: 0.7, offset: 0.7 },
+        { transform: "translateY(100vh) rotate(120deg)", opacity: 0 },
+      ], 7000 + Math.random() * 4000, "linear", Math.random() * 2500).then(() => bit.remove());
+    }
+  }
+
+  run().catch(() => { mail.classList.add("ready"); showCard(); }).then(offerStar);
 })();
