@@ -243,6 +243,19 @@
   greeting.innerHTML = "Merry Christmas".split(" ").map((word) =>
     `<span class="word" aria-hidden="true">${[...word].map((c) => `<span class="letter">${c}</span>`).join("")}</span>`).join(" ");
 
+  // Phones set to larger text make the lettering wider than planned, so measure it and shrink it to fit.
+  function fit() {
+    [document.querySelector(".got-mail"), greeting].forEach((el) => {
+      el.style.setProperty("--fit", 1);
+      const width = el.offsetWidth;
+      if (width) el.style.setProperty("--fit", Math.min(1, (innerWidth * 0.88) / width));
+    });
+  }
+  fit();
+  document.fonts.ready.then(fit);
+  document.fonts.addEventListener?.("loadingdone", fit);
+  addEventListener("resize", fit);
+
   // A small wiggle every few seconds invites a tap, without any label.
   function invite() {
     opened = true;
@@ -267,6 +280,7 @@
     const first = turn === 0;
     wishes.hidden = false;
     if (first) {
+      fit();
       play(wishes, [{ opacity: 0 }, { opacity: 1 }], 500);
       greeting.querySelectorAll(".letter").forEach((el, i) => play(el, [
         { opacity: 0, transform: "translateY(26px) scale(.7)" },

@@ -63,7 +63,7 @@ main { position: relative; height: 100vh; height: 100svh; overflow: hidden; curs
 .mailbox { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2svh; outline: none; }
 .mailbox svg { width: min(74vw, 50svh); overflow: visible; filter: drop-shadow(0 18px 22px #04150d80); }
 .mailbox:focus-visible svg { outline: 3px solid #ffe3a0; outline-offset: 14px; border-radius: 12px; }
-.got-mail { margin: 0; color: #ffe3a0; font: 700 min(13vw, 11svh)/1.1 "Oleo Script Swash Caps", Georgia, serif; }
+.got-mail { margin: 0; color: #ffe3a0; font: 700 calc(min(13vw, 11svh) * var(--fit, 1))/1.1 "Oleo Script Swash Caps", Georgia, serif; }
 .box { transform-origin: 160px 290px; animation: rattle 2.4s ease-in-out infinite; }
 .flag { transform-origin: 285px 214px; }
 .door { transform-origin: 160px 278px; }
@@ -126,10 +126,12 @@ main { position: relative; height: 100vh; height: 100svh; overflow: hidden; curs
 .greeting {
   margin: 0;
   color: #c3222e;
-  font: 700 min(11vw, 22svh)/1.1 "Oleo Script Swash Caps", Georgia, serif;
+  font: 700 calc(min(11vw, 22svh) * var(--fit, 1))/1.1 "Oleo Script Swash Caps", Georgia, serif;
   -webkit-text-stroke: 0.09em #fffaf0;
   paint-order: stroke fill;
 }
+/* One unbroken line; script.js sets --fit to shrink it when the phone enlarges text */
+.got-mail, .greeting { width: max-content; white-space: nowrap; }
 .word, .letter { display: inline-block; }
 .wish {
   display: grid;
@@ -142,7 +144,7 @@ main { position: relative; height: 100vh; height: 100svh; overflow: hidden; curs
   text-wrap: balance;
 }
 @media (orientation: portrait) {
-  .greeting { font-size: min(20vw, 13svh); }
+  .greeting { font-size: calc(min(19vw, 13svh) * var(--fit, 1)); }
   .word { display: block; }
   .wish { font-size: clamp(1.25rem, 6vw, 2.25rem); min-height: 7em; }
 }
