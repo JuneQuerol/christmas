@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A Christmas card for you</title>
-  <meta name="description" content="A Christmas card from our family to yours.">
+  <meta name="description" content="A Christmas card from our family to yours. Tap the envelope to open it.">
   <meta property="og:title" content="A Christmas card for you">
   <meta property="og:description" content="From our family to yours.">
   <meta property="og:type" content="website">
@@ -21,51 +21,67 @@
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500&family=Oleo+Script+Swash+Caps:wght@700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="card.webp?v=f8f92cc5" media="(orientation: landscape)">
   <link rel="preload" as="image" href="card-portrait.webp?v=f7ff5833" media="(orientation: portrait)">
-  <link rel="stylesheet" href="style.css?v=50ebaa30">
+  <link rel="stylesheet" href="style.css?v=41f9aa6f">
 </head>
 <body>
   <main>
+    <div class="garland" id="garland" aria-hidden="true"></div>
     <div class="mail" id="mail">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <linearGradient id="left" x1="0" x2="1"><stop offset="0" stop-color="#b41b28"/><stop offset="1" stop-color="#951320"/></linearGradient>
+          <linearGradient id="right" x1="1" x2="0"><stop offset="0" stop-color="#b41b28"/><stop offset="1" stop-color="#951320"/></linearGradient>
+          <linearGradient id="lower" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c92f3a"/><stop offset="1" stop-color="#ab1824"/></linearGradient>
+          <linearGradient id="upper" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b81d2a"/><stop offset="1" stop-color="#d23a45"/></linearGradient>
+          <pattern id="lining" width="44" height="44" patternUnits="userSpaceOnUse">
+            <rect width="44" height="44" fill="#fbeccb"/>
+            <path fill="#dca640" d="M11 3l2 5.500 6 .1-4.700 3.600 1.700 5.600-5-3.300-5 3.300 1.700-5.600L3 8.600l6-.1z"/>
+            <path fill="#2b9273" d="M33 25l2 5.500 6 .1-4.700 3.600 1.700 5.600-5-3.300-5 3.300 1.700-5.600-4.700-3.600 6-.1z"/>
+          </pattern>
+        </defs>
+      </svg>
       <!-- Back of the envelope, from the deepest layer to the nearest -->
-      <div class="inside part"></div>
+      <div class="inside part"><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" rx="10" fill="#8a101c"/><path fill="url(#lining)" d="M14 12H586V300H14Z"/><path fill="#5a0710" opacity=".28" d="M14 12H586V300H14Z"/></svg></div>
       <div class="flap part" id="flap">
-        <svg viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
-          <path class="flap-paper" d="M0 0H600L318 229Q300 243 282 229Z"/>
+        <svg viewBox="0 0 600 240" aria-hidden="true">
+          <g class="flap-out"><path fill="url(#upper)" d="M4 0H596Q602 4 594 11L322 228Q300 245 278 228L6 11Q-2 4 4 0Z"/><path fill="none" stroke="#efc25e" stroke-width="3" d="M24 9L286 217Q300 228 314 217L576 9"/></g>
+          <g class="flap-in"><path fill="#b81d2a" d="M4 0H596Q602 4 594 11L322 228Q300 245 278 228L6 11Q-2 4 4 0Z"/><path fill="url(#lining)" d="M36 0H564L314 202Q300 213 286 202Z"/></g>
         </svg>
       </div>
-      <picture>
-        <source media="(orientation: portrait)" srcset="card-portrait.webp?v=f7ff5833" width="1080" height="1700">
-        <img class="card" id="card" src="card.webp?v=f8f92cc5" width="1536" height="1024"
-          alt="Merry Christmas from our family to yours. An illustrated family of five smiling people and a baby, with colorful star lanterns, string lights, gifts and poinsettias.">
-      </picture>
-      <div class="pocket part">
-        <svg class="wide" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
-          <path class="side" d="M0 0L300 215L0 400ZM600 0L300 215L600 400Z"/>
-          <path class="bottom" d="M0 400L280 196Q300 182 320 196L600 400Z"/>
-        </svg>
-        <svg class="tall" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">
-          <path class="side" d="M0 0L200 225L0 560ZM400 0L200 225L400 560Z"/>
-          <path class="bottom" d="M0 560L184 214Q200 194 216 214L400 560Z"/>
-        </svg>
+      <div class="card" id="card">
+        <div class="tilt" id="tilt">
+          <picture>
+            <source media="(orientation: portrait)" srcset="card-portrait.webp?v=f7ff5833" width="1080" height="1700">
+            <img id="art" src="card.webp?v=f8f92cc5" width="1536" height="1024" draggable="false" alt="Merry Christmas from our family to yours. An illustrated family of five smiling people and a baby, with colorful star lanterns, string lights, gifts and poinsettias.">
+          </picture>
+          <div id="lights" aria-hidden="true"></div>
+          <div class="shine" aria-hidden="true"></div>
+        </div>
       </div>
+      <div class="pocket part"><svg viewBox="0 0 600 400" aria-hidden="true">
+        <path fill="url(#left)" d="M0 8L300 224L0 392Z"/><path fill="url(#right)" d="M600 8L300 224L600 392Z"/>
+        <path fill="#4a050d" opacity=".3" d="M0 394L274 196Q300 178 326 196L600 394Z"/>
+        <path fill="url(#lower)" d="M10 400Q-4 398 4 390L276 203Q300 187 324 203L596 390Q604 398 590 400Z"/>
+        <path fill="none" stroke="#efc25e" stroke-width="2" opacity=".7" d="M30 384L282 212Q300 200 318 212L570 384"/>
+        <text class="open-me" x="300" y="342" text-anchor="middle">Open me!</text>
+      </svg></div>
       <div class="seal" id="seal" aria-hidden="true">
-        <svg viewBox="-60 -60 120 120" aria-hidden="true">
-          <path class="wax" d="M0-54C16-57 24-47 36-41S55-22 54-5 50 22 41 36 18 55 1 53-26 52-38 39-56 16-53-3-48-30-36-40-14-52 0-54Z"/>
-          <circle class="rim" r="38"/>
-          <path class="star" d="M0-30 7-9.5 28.5-9.3 11.4 3.7 17.6 24.3 0 12-17.6 24.3-11.4 3.7-28.5-9.3-7-9.5Z"/>
+        <svg viewBox="-60 -60 120 120">
+          <path fill="#e9b949" d="M0-54C16-57 24-47 36-41S55-22 54-5 50 22 41 36 18 55 1 53-26 52-38 39-56 16-53-3-48-30-36-40-14-52 0-54Z"/>
+          <path fill="none" stroke="#fbe09a" stroke-width="3" stroke-linecap="round" d="M-44-14Q-36-40-8-45"/>
+          <circle r="37" fill="#dca640" stroke="#b9831d" stroke-width="2.500"/>
+          <path fill="#fbe09a" stroke="#b9831d" stroke-width="2" stroke-linejoin="round" d="M0-28 6.600-9 26.600-8.600 10.700 3.500 16.500 22.700 0 11.200-16.500 22.700-10.700 3.500-26.600-8.600-6.600-9Z"/>
         </svg>
       </div>
       <!-- Address side, shown when the envelope arrives -->
       <div class="address part" id="address" aria-hidden="true">
-        <p>To you<br>and your family</p>
-        <svg class="stamp" viewBox="0 0 90 110">
-          <path fill="#fff6e6" stroke="#fff6e6" stroke-width="7" stroke-dasharray="0 9.2" stroke-linecap="round" d="M5 5H85V105H5Z"/>
-          <path fill="#143d2b" d="M12 12H78V98H12Z"/>
-          <path fill="#e9b949" d="M45 27 51.500 46.500 72 46.700 55.500 59 61.700 78.600 45 66.700 28.300 78.600 34.500 59 18 46.700 38.500 46.500Z"/>
-        </svg>
-        <svg class="postmark" viewBox="0 0 200 80" fill="none" stroke="#fff6e6" stroke-width="3">
-          <circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="24"/>
-          <path d="M80 18q15-10 30 0t30 0 30 0 30 0M80 34q15-10 30 0t30 0 30 0 30 0M80 50q15-10 30 0t30 0 30 0 30 0M80 66q15-10 30 0t30 0 30 0 30 0"/>
+        <svg viewBox="0 0 600 400">
+          <defs><pattern id="stripes" width="66" height="66" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="66" height="66" fill="#fff6e2"/><rect width="22" height="66" fill="#c3222e"/><rect x="33" width="22" height="66" fill="#1f7a5a"/></pattern></defs>
+          <rect width="600" height="400" rx="10" fill="url(#stripes)"/><rect x="17" y="17" width="566" height="366" rx="4" fill="#fdf1d6"/>
+          <g font-family="Oleo Script Swash Caps, Georgia, serif" font-weight="700" fill="#c3222e"><text x="62" y="236" font-size="58">To you</text><text x="62" y="306" font-size="58">and your family</text></g>
+          <path stroke="#dca640" stroke-width="3" stroke-linecap="round" d="M62 328H470"/>
+          <g transform="translate(462 42)"><path fill="#fff" stroke="#fff" stroke-width="9" stroke-dasharray="0 11.400" stroke-linecap="round" d="M0 0H91V114H0Z"/><path fill="none" stroke="#d9c79b" d="M-5-5H96V119H-5Z" opacity=".6"/><path fill="#1f7a5a" d="M7 7H84V107H7Z"/><circle cx="45.500" cy="54" r="32" fill="none" stroke="#ffcf4d" stroke-width="4"/><path fill="#ffcf4d" d="M45.500 25 52.300 45 73 45.300 56.500 57.800 62.500 77.500 45.500 65.600 28.500 77.500 34.500 57.800 18 45.300 38.700 45Z"/></g>
+          <g fill="none" stroke="#5c4a3d" stroke-width="3" opacity=".55" transform="rotate(-6 380 90)"><circle cx="352" cy="92" r="40"/><circle cx="352" cy="92" r="29" stroke-width="2"/><path d="M398 70q14-9 28 0t28 0 28 0 28 0M398 86q14-9 28 0t28 0 28 0 28 0M398 102q14-9 28 0t28 0 28 0 28 0"/><g fill="#5c4a3d" stroke="none" font-family="Lora, Georgia, serif" font-size="17" text-anchor="middle"><text x="352" y="89">DEC</text><text x="352" y="107">24</text></g></g>
         </svg>
       </div>
     </div>
@@ -75,8 +91,8 @@
       <p class="wish" id="wish" aria-live="polite"></p>
     </section>
     <audio id="music" src="music.mp3?v=40f3728c" loop preload="auto"></audio>
-    <noscript><style>.mail > :not(picture) { display: none } .mail, .card { visibility: visible !important }</style></noscript>
+    <noscript><style>.mail > :not(.card), .garland { display: none } .mail, .card { visibility: visible !important }</style></noscript>
   </main>
-  <script src="script.js?v=1db78d40"></script>
+  <script src="script.js?v=dff94108"></script>
 </body>
 </html>
