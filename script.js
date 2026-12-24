@@ -101,29 +101,50 @@
     const first = turn === 0;
     wishes.hidden = false;
     if (first) {
-      play(wishes, [{ opacity: 0 }, { opacity: 1 }], 900);
+      play(wishes, [{ opacity: 0 }, { opacity: 1 }], 500);
       greeting.querySelectorAll(".letter").forEach((el, i) => play(el, [
-        { opacity: 0, transform: "translateY(14px)" },
+        { opacity: 0, transform: "translateY(26px) scale(.7)" },
+        { opacity: 1, transform: "translateY(-5px) scale(1.06)", offset: 0.65 },
         { opacity: 1, transform: "none" },
-      ], 900, "ease-out", 300 + i * 80));
+      ], 650, "ease-out", 200 + i * 65));
     }
     wish.textContent = WISHES[turn];
-    play(wish, [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], 600, "ease-out", first ? 2000 : 0);
+    play(wish, [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], 600, "ease-out", first ? 1400 : 0);
     turn += 1;
     label.textContent = turn === WISHES.length ? "Back to our card" : "Tap for another wish";
     if (first) drift();
+    pop(first ? 26 : 16);
   }
 
   star.addEventListener("click", nextWish);
   wishes.addEventListener("click", nextWish);
   card.addEventListener("click", nextWish);
 
-  // ---------- A few slow falling stars ----------
+  // ---------- Stars: a small pop from the tapped star, and a few that drift down ----------
+  const COLORS = ["#e9a92f", "#e0356f", "#27a57f", "#c3222e"];
+
+  function pop(count) {
+    const from = star.getBoundingClientRect(), reach = Math.min(innerHeight * 0.34, 300);
+    for (let i = 0; i < count; i++) {
+      const bit = document.createElement("i");
+      const size = 9 + Math.random() * 11;
+      const angle = Math.PI * (1.08 + (0.84 * (i + Math.random())) / count), far = reach * (0.45 + Math.random() * 0.55);
+      const x = Math.cos(angle) * far, y = Math.sin(angle) * far;
+      bit.style.cssText = `left:${from.left + from.width / 2 - size / 2}px;top:${from.top + 20}px;width:${size}px;height:${size}px;background:${COLORS[i % 4]}`;
+      $("drift").append(bit);
+      play(bit, [
+        { transform: "translate(0, 0) scale(.3)", opacity: 1, easing: "cubic-bezier(.1,.7,.3,1)" },
+        { transform: `translate(${x}px, ${y}px) rotate(120deg)`, opacity: 1, offset: 0.5, easing: "ease-in" },
+        { transform: `translate(${x * 1.15}px, ${y + 70}px) rotate(200deg)`, opacity: 0 },
+      ], 1500 + Math.random() * 500).then(() => bit.remove());
+    }
+  }
+
   function drift() {
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 18; i++) {
       const bit = document.createElement("i");
       const size = 8 + Math.random() * 8;
-      bit.style.cssText = `left:${4 + i * 8 + Math.random() * 4}%;width:${size}px;height:${size}px`;
+      bit.style.cssText = `left:${2 + i * 5.4 + Math.random() * 3}%;width:${size}px;height:${size}px;background:${COLORS[i % 4]}`;
       $("drift").append(bit);
       play(bit, [
         { transform: "translateY(-5vh) rotate(0deg)", opacity: 0 },
